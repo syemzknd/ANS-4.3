@@ -1,0 +1,8 @@
+{
+  "name": "Remix AI Novelist Studio4.3",
+  "description": "A collaborative AI novel writing platform with smart assistance, outline management, and full-context awareness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

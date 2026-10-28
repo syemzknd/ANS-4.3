@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "book": {
+      "title": "Book",
+      "description": "A novel or book project.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the book." },
+        "description": { "type": "string", "description": "A short summary of the book." },
+        "constitution": { "type": "string", "description": "The world-building, characters, and settings." },
+        "userId": { "type": "string", "description": "The owner of the book." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "basePrompt": { "type": "string", "description": "Custom prompt template for chapter generation." }
+      },
+      "required": ["title", "userId", "createdAt", "updatedAt"]
+    },
+    "chapter": {
+      "title": "Chapter",
+      "description": "A chapter within a book.",
+      "type": "object",
+      "properties": {
+        "bookId": { "type": "string", "description": "ID of the parent book." },
+        "title": { "type": "string", "description": "Title of the chapter." },
+        "outline": { "type": "string", "description": "The outline or summary for this specific chapter." },
+        "content": { "type": "string", "description": "The full text content of the chapter." },
+        "order": { "type": "number", "description": "The position of the chapter in the book." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookId", "title", "order", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/books/{bookId}": {
+      "schema": "book",
+      "description": "Collection of books."
+    },
+    "/books/{bookId}/chapters/{chapterId}": {
+      "schema": "chapter",
+      "description": "Subcollection of chapters for each book."
+    }
+  }
+}
